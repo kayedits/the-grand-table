@@ -1,4 +1,11 @@
 
+/* ==========================================
+   THE GRAND TABLE
+   RESPONSIVE WEBSITE STYLESHEET
+========================================== */
+
+/* GLOBAL RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,53 +13,98 @@
     scroll-behavior: smooth;
 }
 
+:root {
+    --dark: #171914;
+    --gold: #c5a46b;
+    --gold-light: #d5b477;
+    --cream: #faf7f0;
+    --cream-dark: #f1ebdf;
+    --white: #ffffff;
+    --text: #24231f;
+    --muted: #666666;
+    --border: #ddd5c7;
+}
+
+html {
+    scroll-padding-top: 25px;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #faf7f0;
-    color: #24231f;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 7%;
-    background: #171914;
+    gap: 25px;
+    padding: 22px 7%;
+    background: var(--dark);
 }
 
 .logo {
-    color: #d5b477;
+    color: var(--gold-light);
     font-size: 21px;
     font-weight: bold;
     text-decoration: none;
     letter-spacing: 2px;
+    white-space: nowrap;
 }
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 28px;
     list-style: none;
 }
 
 .nav-links a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
     font-size: 14px;
+    transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: #d5b477;
+    color: var(--gold-light);
 }
 
 .nav-button,
 .main-button {
-    background: #c5a46b;
-    color: #171914;
+    background: var(--gold);
+    color: var(--dark);
     padding: 13px 22px;
     text-decoration: none;
     font-weight: bold;
     display: inline-block;
+    border-radius: 3px;
+    transition: all 0.3s ease;
 }
+
+.nav-button:hover,
+.main-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
     min-height: 600px;
@@ -60,17 +112,24 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 40px 20px;
+    padding: 60px 20px;
     background:
         linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
-        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85") center/cover;
-    color: white;
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+    color: var(--white);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 900px;
 }
 
 .hero-content p {
-    color: #d5b477;
+    color: var(--gold-light);
     letter-spacing: 4px;
     margin-bottom: 22px;
+    font-size: 14px;
 }
 
 .hero h1 {
@@ -80,60 +139,47 @@ body {
     line-height: 1.15;
 }
 
+.hero .main-button {
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
+
 section:not(.hero) {
     padding: 85px 8%;
     text-align: center;
 }
 
 section h2 {
-    font-size: 34px;
+    font-size: clamp(27px, 4vw, 34px);
     margin-bottom: 20px;
     color: #987746;
+    line-height: 1.3;
 }
 
 section p {
     line-height: 1.8;
-    color: #666;
+    color: var(--muted);
 }
 
-footer {
-    background: #171914;
-    color: white;
-    padding: 25px;
-    text-align: center;
-}
 
-@media (max-width: 750px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .nav-links {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 16px;
-    }
-
-    .nav-button {
-        font-size: 13px;
-    }
-
-    .hero {
-        min-height: 500px;
-    }
-}
-/* RESERVATION FORM */
+/* ==========================================
+   RESERVATION SECTION
+========================================== */
 
 #reservation {
-    background: #f1ebdf;
+    background: var(--cream-dark);
 }
 
 #booking-form {
+    width: 100%;
     max-width: 650px;
     margin: 35px auto 0;
     padding: 35px;
-    background: #ffffff;
+    background: var(--white);
     border-radius: 8px;
     box-shadow: 0 10px 35px rgba(0,0,0,0.08);
     display: grid;
@@ -142,14 +188,17 @@ footer {
 }
 
 #booking-form input,
-#booking-form textarea {
+#booking-form textarea,
+#booking-form select {
     width: 100%;
+    min-width: 0;
     padding: 15px;
-    border: 1px solid #ddd5c7;
+    border: 1px solid var(--border);
     border-radius: 4px;
     font-size: 15px;
     font-family: inherit;
     background: #faf9f6;
+    color: var(--text);
 }
 
 #booking-form label {
@@ -165,29 +214,442 @@ footer {
 }
 
 #booking-form input:focus,
-#booking-form textarea:focus {
+#booking-form textarea:focus,
+#booking-form select:focus {
     outline: none;
-    border-color: #c5a46b;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197,164,107,0.15);
 }
 
 #booking-form button {
+    width: 100%;
     padding: 16px;
     border: none;
-    background: #171914;
-    color: #d5b477;
+    border-radius: 3px;
+    background: var(--dark);
+    color: var(--gold-light);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 #booking-form button:hover {
-    background: #c5a46b;
-    color: #171914;
+    background: var(--gold);
+    color: var(--dark);
 }
 
-@media (max-width: 600px) {
-    #booking-form {
-        padding: 22px;
+#booking-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   PREMIUM WHATSAPP CONCIERGE
+========================================== */
+
+.whatsapp-support {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(197,164,107,0.12),
+            transparent 55%
+        ),
+        #171914;
+
+    padding: 100px 8% !important;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.concierge-container {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.concierge-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+.concierge-line {
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.whatsapp-support .concierge-container h2 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.2;
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.concierge-description {
+    max-width: 610px;
+    margin: 0 auto 38px;
+    color: #c9c5bb;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* CONCIERGE SERVICE OPTIONS */
+
+.concierge-options {
+    max-width: 620px;
+    margin: 0 auto 38px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.concierge-options a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 18px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--white);
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(197,164,107,0.22);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.concierge-options a:hover {
+    background: rgba(197,164,107,0.12);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.concierge-options a span:first-child {
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.concierge-options a span:last-child {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* MAIN WHATSAPP BUTTON */
+
+.concierge-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 30px;
+    background: #187A46;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.concierge-button:hover {
+    background: #159653;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.whatsapp-symbol {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+/* CONCIERGE FOOTER TEXT */
+
+.concierge-footer {
+    margin-top: 35px;
+    color: var(--gold-light) !important;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 28px 20px;
+    text-align: center;
+}
+
+footer p {
+    color: var(--white);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
     }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    section:not(.hero) {
+        padding: 70px 6%;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .whatsapp-support {
+        padding: 65px 6% !important;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        justify-content: center;
+        text-align: center;
+        padding: 22px 5%;
+        gap: 18px;
+    }
+
+    .logo {
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-button {
+        font-size: 13px;
+        padding: 12px 18px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 20px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    section:not(.hero) {
+        padding: 65px 6%;
+    }
+
+    #booking-form {
+        padding: 28px 22px;
+        gap: 16px;
+    }
+
+    .whatsapp-support {
+        padding: 60px 6% !important;
+    }
+
+    .concierge-description {
+        font-size: 14px;
+    }
+
+    .concierge-options {
+        gap: 10px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 20px 16px;
+    }
+
+    .nav-links {
+        gap: 12px 16px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        width: 100%;
+        max-width: 220px;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding: 40px 18px;
+    }
+
+    .hero-content p {
+        letter-spacing: 2px;
+        line-height: 1.7;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        line-height: 1.2;
+        margin-bottom: 25px;
+    }
+
+    section:not(.hero) {
+        padding: 55px 18px;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    #booking-form {
+        padding: 23px 17px;
+        border-radius: 6px;
+    }
+
+    #booking-form input,
+    #booking-form textarea,
+    #booking-form select {
+        padding: 14px 12px;
+        font-size: 16px;
+    }
+
+    #booking-form button {
+        padding: 15px;
+    }
+
+    .whatsapp-support {
+        padding: 55px 20px !important;
+    }
+
+    .concierge-label {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        gap: 9px;
+    }
+
+    .concierge-line {
+        width: 22px;
+    }
+
+    .whatsapp-support .concierge-container h2 {
+        font-size: 34px;
+    }
+
+    .concierge-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .concierge-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .concierge-options a {
+        padding: 17px;
+    }
+
+    .concierge-button {
+        width: 100%;
+        padding: 17px 12px;
+        font-size: 13px;
+    }
+
+    .concierge-footer {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    footer {
+        padding: 24px 16px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION PREFERENCE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
 }
