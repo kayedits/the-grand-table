@@ -4,15 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover exceptional dining at The Grand Table. Explore our menu and enjoy memorable dining experiences.">
+
+    <meta name="description" content="Discover exceptional dining at The Grand Table. Explore our menu, reserve your table and enjoy memorable dining experiences.">
+
+    <meta name="theme-color" content="#171717">
+
     <title>The Grand Table | Exceptional Dining</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- HEADER -->
     <header>
         <nav class="navbar">
-            <a href="#" class="logo">THE GRAND TABLE</a>
+
+            <a href="#home" class="logo">THE GRAND TABLE</a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -22,64 +30,225 @@
             </ul>
 
             <a href="#reservation" class="nav-button">Book a Table</a>
+
         </nav>
     </header>
 
+
     <main>
+
+        <!-- HERO SECTION -->
         <section class="hero" id="home">
+
             <div class="hero-content">
+
                 <p>WELCOME TO THE GRAND TABLE</p>
+
                 <h1>Where Every Meal Becomes a Memory.</h1>
-                <a href="#menu" class="main-button">Explore Our Menu</a>
+
+                <a href="#menu" class="main-button">
+                    Explore Our Menu
+                </a>
+
             </div>
+
         </section>
 
+
+        <!-- ABOUT SECTION -->
         <section id="about">
+
             <h2>Our Story</h2>
-            <p>Great food, warm hospitality and unforgettable moments.</p>
+
+            <p>
+                Great food, warm hospitality and unforgettable moments.
+            </p>
+
         </section>
 
+
+        <!-- MENU SECTION -->
         <section id="menu">
+
             <h2>Our Menu</h2>
-            <p>Discover dishes prepared with passion and care.</p>
+
+            <p>
+                Discover dishes prepared with passion and care.
+            </p>
+
         </section>
 
+
+        <!-- RESERVATION SECTION -->
         <section id="reservation">
-    <h2>Reserve Your Table</h2>
-    <p>Your next memorable dining experience starts here.</p>
 
-    <form id="booking-form">
-        <input type="text" id="customer_name" placeholder="Your Full Name" required>
+            <h2>Reserve Your Table</h2>
 
-        <input type="email" id="email" placeholder="Your Email Address" required>
+            <p>
+                Your next memorable dining experience starts here.
+            </p>
 
-        <input type="tel" id="phone" placeholder="Your Phone Number" required>
+            <form id="booking-form">
 
-        <label for="booking_date">Booking Date</label>
-        <input type="date" id="booking_date" required>
+                <input
+                    type="text"
+                    id="customer_name"
+                    placeholder="Your Full Name"
+                    required
+                >
 
-        <label for="booking_time">Booking Time</label>
-        <input type="time" id="booking_time" required>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email Address"
+                    required
+                >
 
-        <label for="guests">Number of Guests</label>
-        <input type="number" id="guests" min="1" max="20" required>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Your Phone Number"
+                    required
+                >
 
-        <textarea id="special_requests" placeholder="Special Requests (Optional)"></textarea>
+                <label for="booking_date">Booking Date</label>
 
-        <button type="submit">Confirm Reservation</button>
-    </form>
+                <input
+                    type="date"
+                    id="booking_date"
+                    required
+                >
+
+                <label for="booking_time">Booking Time</label>
+
+                <input
+                    type="time"
+                    id="booking_time"
+                    required
+                >
+
+                <label for="guests">Number of Guests</label>
+
+                <input
+                    type="number"
+                    id="guests"
+                    min="1"
+                    max="20"
+                    required
+                >
+
+                <textarea
+                    id="special_requests"
+                    placeholder="Special Requests (Optional)"
+                ></textarea>
+
+                <button type="submit">
+                    Confirm Reservation
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- WHATSAPP CUSTOMER SUPPORT -->
+        
+<!-- PREMIUM WHATSAPP CONCIERGE -->
+
+<!-- WHATSAPP CUSTOMER SUPPORT -->
+
+<section id="whatsapp-support" class="whatsapp-support">
+
+    <div class="concierge-container">
+
+        <div class="concierge-label">
+            <span class="concierge-line"></span>
+            <span>THE GRAND TABLE CUSTOMER SUPPORT</span>
+            <span class="concierge-line"></span>
+        </div>
+
+        <h2>We're Here to Help.</h2>
+
+        <p class="concierge-description">
+            Have a question about our food, need help with a
+            booking or have a special request?
+            Send us a message. We'd be happy to help.
+        </p>
+
+        <div class="concierge-options">
+
+            <a href="https://wa.me/2347031659499?text=Hello%20The%20Grand%20Table%2C%20I%20need%20help%20making%20a%20reservation."
+               target="_blank" rel="noopener noreferrer">
+                <span>01</span>
+                <span>Help With Reservations</span>
+            </a>
+
+            <a href="https://wa.me/2347031659499?text=Hello%20The%20Grand%20Table%2C%20I%20have%20a%20question%20about%20your%20menu."
+               target="_blank" rel="noopener noreferrer">
+                <span>02</span>
+                <span>Questions About Our Menu</span>
+            </a>
+
+            <a href="https://wa.me/2347031659499?text=Hello%20The%20Grand%20Table%2C%20I%20need%20help%20with%20my%20booking."
+               target="_blank" rel="noopener noreferrer">
+                <span>03</span>
+                <span>Help With My Booking</span>
+            </a>
+
+            <a href="https://wa.me/2347031659499?text=Hello%20The%20Grand%20Table%2C%20I%20have%20a%20special%20request."
+               target="_blank" rel="noopener noreferrer">
+                <span>04</span>
+                <span>Special Requests</span>
+            </a>
+
+        </div>
+
+        <a href="https://wa.me/2347031659499?text=Hello%20The%20Grand%20Table%2C%20I%20would%20like%20to%20speak%20with%20someone."
+           class="concierge-button"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <svg class="whatsapp-symbol" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.44 1.65 6.3L3 29l6.88-1.62A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-2 0-3.96-.54-5.67-1.57l-.4-.24-4.09.96.99-3.99-.26-.41A10.65 10.65 0 1 1 16 26.7zm5.85-7.98c-.32-.16-1.91-.94-2.21-1.05-.3-.11-.52-.16-.74.16-.22.32-.85 1.05-1.04 1.27-.19.22-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.65-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.54 1.86.69.78.25 1.49.22 2.05.13.63-.09 1.91-.78 2.18-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+</svg>
+            Chat With Us
+
+        </a>
+
+        <p class="concierge-footer">
+            GOOD FOOD. GREAT SERVICE. WE'RE HERE FOR YOU.
+        </p>
+
+    </div>
+
 </section>
 
+        <!-- CONTACT SECTION -->
         <section id="contact">
+
             <h2>Visit Us</h2>
-            <p>We look forward to welcoming you.</p>
+
+            <p>
+                We look forward to welcoming you.
+            </p>
+
         </section>
+
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 The Grand Table. All rights reserved.</p>
+
+        <p>
+            &copy; 2026 The Grand Table. All rights reserved.
+        </p>
+
     </footer>
 
+
+    <!-- CUSTOMER BOOKING SYSTEM -->
     <script src="script.js"></script>
+
 </body>
 </html>
